@@ -29,8 +29,8 @@ function Admin() {
 
   const pick = async (x: File) => { setFile(x); setHash(await sha256File(x)); };
   const submit = () => {
-    if (!file || !f.name || !f.nim || !f.event) return toast.error("Lengkapi data dan unggah PDF");
-    if (on.some((r) => r.hash === hash)) return toast.error("Hash ini sudah pernah diterbitkan");
+    if (!file || !f.name || !f.nim || !f.event) { toast.error("Lengkapi data dan unggah PDF"); return; }
+    if (on.some((r) => r.hash === hash)) { toast.error("Hash ini sudah pernah diterbitkan"); return; }
     setBusy(true);
     setTimeout(() => {
       setLast(issue({ ...f, fileName: file.name }, hash));

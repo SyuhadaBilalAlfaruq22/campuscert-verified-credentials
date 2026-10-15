@@ -3,9 +3,9 @@ import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { useStore, sha256File, type OnChain, type OffChain } from "@/lib/store";
 import { Dropzone, AuditTrail } from "./cc";
 
-type Result = { hash: string; fileName?: string; on?: OnChain; off?: OffChain };
+type Result = { hash: string; fileName?: string | undefined; on?: OnChain | undefined; off?: OffChain | undefined };
 
-export function VerifyPanel({ initial }: { initial?: string }) {
+export function VerifyPanel({ initial }: { initial?: string | undefined }) {
   const { on, off } = useStore();
   const [q, setQ] = useState(initial ?? "");
   const [busy, setBusy] = useState(false);

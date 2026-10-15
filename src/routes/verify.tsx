@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { VerifyPanel } from "@/components/VerifyPanel";
 
 export const Route = createFileRoute("/verify")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : undefined }),
   head: () => ({
     meta: [
       { title: "Verifikasi Sertifikat — CampusCert" },
